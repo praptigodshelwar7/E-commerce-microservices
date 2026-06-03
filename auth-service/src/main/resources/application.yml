@@ -7,8 +7,8 @@ spring:
 
   datasource:
     url: jdbc:postgresql://postgres:5432/auth_db
-    username: postgres
-    password: Prapti@1205
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
 
   jpa:
     hibernate:
@@ -23,3 +23,6 @@ eureka:
 logging:
   level:
     org.springframework.web: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET}
