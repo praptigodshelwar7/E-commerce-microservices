@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ApiGatewayService" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.appi_gateway.ApiGatewayApplication" />
+    <module name="api-gateway" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

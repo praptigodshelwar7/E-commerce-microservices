@@ -1,0 +1,19 @@
+import axios from "./axiosInstance";
+
+const API_URL = "http://localhost:8080/api/products";
+
+export const getProducts = () => axios.get(API_URL);
+
+export const addProduct = (product) => axios.post(API_URL, product);
+
+export const updateProduct = (id, product) =>
+  axios.put(`${API_URL}/${id}`, product);
+
+export const deleteProduct = (id) =>
+  axios.delete(`${API_URL}/${id}`);
+
+export const searchProducts = (keyword) =>
+  axios.get(`${API_URL}/search?keyword=${keyword}`);
+
+export const getProductsByCategory = (category) =>
+  axios.get(`${API_URL}/category/${category}`);
