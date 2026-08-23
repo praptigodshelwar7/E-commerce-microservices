@@ -40,6 +40,27 @@ public class AuthService {
         );
     }
 
+    public AuthResponse registerAdmin(RegisterRequest request) {
+
+        User user = User.builder()
+                .name(request.getName())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role("ADMIN")
+                .build();
+
+        repo.save(user);
+
+        String token = jwtService.generateToken(user.getEmail());
+
+        return new AuthResponse(
+                token,
+                user.getName(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
+
     public AuthResponse login(LoginRequest request) {
 
         User user = repo.findByEmail(request.getEmail())
